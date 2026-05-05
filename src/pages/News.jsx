@@ -6,15 +6,15 @@ function News({country, category, articles, setArticles}) {
 
   const fetchAllNews = async()=> {
     try {
+      //step 1 log api key
+            console.log("API Key from Vercel:", import.meta.env.VITE_API_KEY);
       const res = await axios.get(`https://newsapi.org/v2/top-headlines?country=${country}&category=${category}&apiKey=${import.meta.env.VITE_API_KEY}`)
 
       setArticles(res.data.articles);
-      console.log(res.data.articles);
-
+      console.log("Fetched articles:", res.data.articles);
 
       } catch (error) {
-        console.log(error);
-      }
+      console.log("Fetch error:", error);      }
   }
 
   useEffect(()=>{
